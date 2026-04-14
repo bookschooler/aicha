@@ -14,7 +14,7 @@ os.chdir('/teamspace/studios/this_studio/aicha')
 # ── 로드 ─────────────────────────────────────────────────────────
 print("▶ 파일 로드 중...")
 base  = pd.read_csv('y_demand_supply_merge.csv')
-trend = pd.read_csv('trend_index.csv')
+trend = pd.read_csv('23_trend_index.csv')
 
 base['기준_년분기_코드']  = base['기준_년분기_코드'].astype(int)
 base['상권_코드']        = base['상권_코드'].astype(int)

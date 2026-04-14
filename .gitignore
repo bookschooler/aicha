@@ -1,26 +1,55 @@
 # API 키 등 민감 정보
 .env
 
-# 대용량 데이터 파일 (GitHub 100MB 제한)
-living_pop.csv
-working_pop.csv
-apt.csv
-facilities.csv
-y_demand_merge.csv
-y_pop_income.csv
-merged_y_income.csv
-seoul_cafe_sales.csv
-sales.csv
-y_final.csv
-stores.csv
-floating_pop.csv
-income.csv
-competitor.csv
+# 대용량 원본 데이터 파일 (GitHub 50~100MB 제한 / 수집 스크립트로 재현 가능)
+**/living_pop.csv
+**/working_pop.csv
+**/apt.csv
+**/facilities.csv
+**/y_demand_merge.csv
+**/y_demand_supply_merge.csv
+**/y_demand_supply_trend_merge.csv
+**/y_pop_income.csv
+**/merged_y_income.csv
+**/seoul_cafe_sales.csv
+**/sales.csv
+**/y_final.csv
+**/stores.csv
+**/floating_pop.csv
+**/income.csv
+**/competitor.csv
 
-# 크롤링 중간/결과 파일 (실행 후 생성)
-tea_shops_raw.csv
-tea_shops_dedup.csv
-crawl_progress.json
+# work/ 안의 모든 데이터 파일 (재현 가능하므로 GitHub 불필요)
+work/*.csv
+work/*.json
+
+# 크롤링 중간/결과 파일
+**/tea_shops_raw.csv
+**/tea_shops_dedup.csv
+
+# 실행 로그 및 임시 파일 (work/ 전체)
+work/tmp*
+work/*_run_output.txt
+work/*_log.txt
+work/*_summary.txt
+work/col_check*.txt
+work/missing_check.txt
+work/missing_detail.txt
+work/station_check.txt
+work/supply_check.txt
+work/test_subway_result.txt
+work/vif_final6.txt
+
+# PPT 내부 기획 파일 (로컬 전용)
+work/ppt_canvas_prompt.md
+work/ppt_critique_defense.md
+work/ppt_plan.md
+work/presentation_script.md
+work/presentation_slides_script.md
+포트폴리오_PPT_제작_기획서.md
+
+# 태블로 관련 파일
+work/42_tableau*
 
 # Python
 __pycache__/
@@ -28,18 +57,14 @@ __pycache__/
 *.pyo
 .ipynb_checkpoints/
 
-# 기타
-.DS_Store
+# 가상환경
+.venv/
+venv/
 
-# 루트 레벨 npm (프론트엔드는 frontend/ 하위에서 관리)
+# Node.js (프론트엔드는 frontend/ 하위에서 관리)
 node_modules/
 package-lock.json
 package.json
-
-# 태블로 관련 파일
-work/41_tableau*
-work/42_tableau*
-work/42_geojson*
 
 # 개인 작업 폴더 (로컬 전용)
 PPT 샘플/
@@ -52,12 +77,16 @@ learn/
 코드 공부/
 태블로/
 
-# 임시 파일
-tmp*.txt
-tmp_*.txt
-precompute_pct_log.txt
-35_blueocean_ranking_smoothed.csv
+# Office 파일
+*.pptx
+*.docx
+*.xlsx
+*.pdf
 
 # Claude 내부 설정
 CLAUDE.md
 .claude/
+
+# OS
+.DS_Store
+Thumbs.db

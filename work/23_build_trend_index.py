@@ -17,7 +17,7 @@ os.chdir('/teamspace/studios/this_studio/aicha')
 
 # ── 1. 검색 트렌드 로드 ──────────────────────────────────────────
 print("▶ 검색 트렌드 로드...")
-search = pd.read_csv('search_trend_index.csv')
+search = pd.read_csv('22_search_trend_index.csv')
 search['기준_년분기_코드'] = search['기준_년분기_코드'].astype(int)
 search['상권_코드']       = search['상권_코드'].astype(int)
 print(f"  {search.shape} | 분기: {sorted(search['기준_년분기_코드'].unique())}")
@@ -56,7 +56,7 @@ cols_order = ['기준_년분기_코드', '상권_코드',
 trend = trend[cols_order].sort_values(['상권_코드', '기준_년분기_코드']).reset_index(drop=True)
 
 # ── 5. 저장 ─────────────────────────────────────────────────────
-trend.to_csv('trend_index.csv', index=False, encoding='utf-8-sig')
+trend.to_csv('23_trend_index.csv', index=False, encoding='utf-8-sig')
 print(f"\n✅ trend_index.csv 저장 완료: {trend.shape}")
 print(trend.head(18).to_string(index=False))
 

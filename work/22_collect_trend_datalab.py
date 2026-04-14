@@ -160,7 +160,7 @@ print(f"  [보정] 선형 보간 후 잔여 NaN: {nan_left}개")
 
 # 저장 시 20232 컬럼 제외 (계산용)
 save_cols = ['역명'] + QUARTERS_OUTPUT
-station_qdf[save_cols].to_csv('search_trend_raw.csv', index=False, encoding='utf-8-sig')
+station_qdf[save_cols].to_csv('22_search_trend_raw.csv', index=False, encoding='utf-8-sig')
 print(f"  역명×분기 저장: search_trend_raw.csv {station_qdf[save_cols].shape}")
 
 # ── 5. 상권×분기 패널 생성 ───────────────────────────────────────
@@ -192,6 +192,6 @@ panel['검색량_성장률'] = (
 # 20232는 계산용이었으므로 최종 저장 시 제외
 panel = panel[panel['기준_년분기_코드'].isin(QUARTERS_OUTPUT)].reset_index(drop=True)
 
-panel.to_csv('search_trend_index.csv', index=False, encoding='utf-8-sig')
+panel.to_csv('22_search_trend_index.csv', index=False, encoding='utf-8-sig')
 print(f"  상권×분기 저장: search_trend_index.csv {panel.shape}")
 print(panel.head(10).to_string(index=False))
