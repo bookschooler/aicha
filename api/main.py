@@ -81,6 +81,10 @@ except Exception as e:
     df_teashops = pd.DataFrame(columns=['가게명', '상권_코드_명'])
 
 # KDTree 구성 — ranked 상권(unified_ranking.csv)만 사용해 항상 유효한 매핑 보장
+# 상권 이름 표기가 두 파일에서 다를 수 있어(예: '종로·청계 관광특구') 상권_코드를 기준으로 순위 파일의 이름에 맞춘다
+if not df_ranking.empty:
+    code_to_name = df_ranking.set_index('상권_코드')['상권_코드_명']
+    df_map['상권_코드_명'] = df_map['상권_코드'].map(code_to_name).fillna(df_map['상권_코드_명'])
 ranked_names = set(df_ranking['상권_코드_명']) if not df_ranking.empty else set()
 df_map_ranked = df_map[df_map['상권_코드_명'].isin(ranked_names)].reset_index(drop=True)
 TOTAL_RANKED = len(df_map_ranked)
