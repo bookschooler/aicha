@@ -248,7 +248,7 @@ const App = () => {
       </header>
 
       <main className="max-w-6xl mx-auto">
-        <section className="bg-slate-800/50 backdrop-blur-xl p-2 rounded-2xl border border-slate-700 shadow-2xl mb-0">
+        <section className="bg-slate-800/50 backdrop-blur-xl p-2 rounded-2xl border border-slate-700 shadow-2xl mb-8">
           <form onSubmit={handleSearch} className="flex flex-col md:flex-row gap-2">
             <div className="relative flex-1">
               <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-500" size={22} />
